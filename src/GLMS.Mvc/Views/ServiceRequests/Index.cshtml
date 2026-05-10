@@ -1,0 +1,22 @@
+@model IEnumerable<ServiceRequestDto>
+@{
+    ViewData["Title"] = "Service Requests";
+}
+<h2>Service Requests</h2>
+<table class="table table-striped shadow-sm">
+    <thead><tr><th>Contract</th><th>Description</th><th>USD</th><th>Rate</th><th>ZAR</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.ContractReference</td>
+            <td>@item.Description</td>
+            <td>@item.CostUsd.ToString("N2")</td>
+            <td>@item.ExchangeRate</td>
+            <td>@item.LocalCostZar.ToString("N2")</td>
+            <td>@item.Status</td>
+            <td>@item.CreatedAt.ToLocalTime()</td>
+        </tr>
+    }
+    </tbody>
+</table>

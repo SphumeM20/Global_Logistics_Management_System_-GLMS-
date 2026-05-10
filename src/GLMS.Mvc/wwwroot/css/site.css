@@ -1,0 +1,5 @@
+body { background: #f6f7fb; }
+.card { border: none; border-radius: 1rem; }
+.table { background: white; }
+.badge-status { font-size: .85rem; }
+.hero { background: linear-gradient(135deg, #111827, #374151); color: white; border-radius: 1.5rem; padding: 3rem; }

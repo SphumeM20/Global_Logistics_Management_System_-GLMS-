@@ -1,0 +1,17 @@
+@model IEnumerable<ClientDto>
+@{
+    ViewData["Title"] = "Clients";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Clients</h2>
+    <a class="btn btn-primary" asp-action="Create">Add Client</a>
+</div>
+<table class="table table-striped shadow-sm">
+    <thead><tr><th>Name</th><th>Contact Details</th><th>Region</th></tr></thead>
+    <tbody>
+    @foreach (var client in Model)
+    {
+        <tr><td>@client.Name</td><td>@client.ContactDetails</td><td>@client.Region</td></tr>
+    }
+    </tbody>
+</table>

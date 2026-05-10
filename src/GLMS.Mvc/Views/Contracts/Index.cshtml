@@ -1,0 +1,42 @@
+@model IEnumerable<ContractDto>
+@{
+    ViewData["Title"] = "Contracts";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Contracts</h2>
+    <a class="btn btn-primary" asp-action="Create">Create Contract</a>
+</div>
+<form method="get" class="card shadow-sm p-3 mb-3">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select name="status" class="form-select">
+                <option value="">All</option>
+                @foreach (ContractStatus s in Enum.GetValues(typeof(ContractStatus)))
+                {
+                    <option value="@s" selected="@(ViewBag.Status == s ? "selected" : null)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3"><label class="form-label">Start Date From</label><input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" /></div>
+        <div class="col-md-3"><label class="form-label">End Date To</label><input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" /></div>
+        <div class="col-md-3"><button class="btn btn-dark w-100">Filter</button></div>
+    </div>
+</form>
+<table class="table table-striped shadow-sm">
+    <thead><tr><th>Ref</th><th>Client</th><th>Dates</th><th>Status</th><th>SLA</th><th>Agreement</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var contract in Model)
+    {
+        <tr>
+            <td>CTR-@contract.Id.ToString("00000")</td>
+            <td>@contract.ClientName</td>
+            <td>@contract.StartDate.ToString("yyyy-MM-dd") to @contract.EndDate.ToString("yyyy-MM-dd")</td>
+            <td><span class="badge bg-secondary badge-status">@contract.Status</span></td>
+            <td>@contract.ServiceLevel</td>
+            <td>@if (!string.IsNullOrWhiteSpace(contract.SignedAgreementFileName)) { <a asp-action="DownloadAgreement" asp-route-id="@contract.Id">Download</a> } else { <span>Not uploaded</span> }</td>
+            <td><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@contract.Id">Details</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

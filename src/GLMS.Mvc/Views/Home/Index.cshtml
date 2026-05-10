@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Home";
+}
+<div class="hero shadow-sm mb-4">
+    <h1 class="display-5 fw-bold">Global Logistics Management System</h1>
+    <p class="lead mb-4">A modern enterprise platform for managing clients, contracts, service requests and financial conversions.</p>
+    <a class="btn btn-light btn-lg" asp-controller="Contracts" asp-action="Index">View Contracts</a>
+</div>
+<div class="row g-4">
+    <div class="col-md-4"><div class="card shadow-sm p-4"><h4>Contract Hub</h4><p>Manage legal agreements, SLAs, statuses and signed PDF agreements.</p></div></div>
+    <div class="col-md-4"><div class="card shadow-sm p-4"><h4>Workflow Validation</h4><p>Service requests are blocked when contracts are expired, draft or on hold.</p></div></div>
+    <div class="col-md-4"><div class="card shadow-sm p-4"><h4>API First</h4><p>The MVC app consumes the Web API through HttpClient and JWT authentication.</p></div></div>
+</div>

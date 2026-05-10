@@ -1,0 +1,2 @@
+@model IEnumerable<ServiceRequest>
+<h2>Service Requests</h2><table class="table table-striped bg-white"><thead><tr><th>Contract</th><th>Description</th><th>USD</th><th>Rate</th><th>ZAR</th><th>Status</th></tr></thead><tbody>@foreach(var r in Model){<tr><td>CTR-@r.ContractId.ToString("00000")</td><td>@r.Description</td><td>@r.CostUsd</td><td>@r.ExchangeRate</td><td>@r.LocalCostZar</td><td>@r.Status</td></tr>}</tbody></table>
