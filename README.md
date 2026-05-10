@@ -93,14 +93,3 @@ URLs:
 - MVC frontend: http://localhost:8080
 - API Swagger: http://localhost:8081/swagger
 
-## Evidence you still need to capture for submission
-
-The code and documents are provided, but you must run the solution on your own machine and capture:
-
-1. Test Explorer screenshot showing all tests passing.
-2. Docker Desktop screenshot showing all three containers running.
-3. Browser screenshots showing contracts, contract creation with PDF upload, service request creation, and Swagger.
-4. Your GitHub link submitted on ARC.
-5. A video walkthrough explaining the application flow.
-
-See `docs/Screenshots_To_Capture.md` and `docs/Video_Submission_Script.md`.
